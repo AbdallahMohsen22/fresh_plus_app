@@ -47,7 +47,10 @@ class _SettingScreenState extends State<SettingScreen> {
       url = "https://freshplus-sa.com/";
     } else if (value == 4) {
       url = "mailto:info@tv-adviser.com";
+    }else if (value == 5) {
+      url = "https://eauthenticate.saudibusiness.gov.sa/certificate-details";
     }
+
     final Uri uri = Uri.parse(url);
     if (await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       throw "can\,t launch url";
@@ -261,6 +264,32 @@ bool isVisible =false;
                                 AppCubit.get(context).isArabic
                                     ? 'البريد الألكتروني'
                                     : 'Email',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+
+                            ListTile(
+                              onTap: () {
+                                _launcherUrl(5);
+                              },
+                              leading: SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: Center(
+                                  child: Image.asset(
+                                    'assets/images/saudi.png',
+                                    fit: BoxFit.cover,
+                                    width: 300,
+                                    height: 300,
+                                  ),
+                                ),
+                              ),
+                              title: Text(
+                                AppCubit.get(context).isArabic
+                                    ? 'توثيق المركز السعودى للاعمال'
+                                    : 'Saudi Business Center Documentation',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                 ),

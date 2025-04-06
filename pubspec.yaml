@@ -82,6 +82,7 @@ flutter:
     - assets/images/new_logo.png
     - assets/images/orange_logo.png
     - assets/images/splash.jpeg
+    - assets/images/saudi.png
     - assets/.env
 
   fonts:

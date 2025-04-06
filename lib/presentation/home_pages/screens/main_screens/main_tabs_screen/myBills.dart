@@ -30,7 +30,7 @@ class _MyBillsState extends State<MyBills> {
   final List<Map<String, String>> contactNumbers = [
     {'number': '0123456789', 'label': 'Customer Service 1'},
     {'number': '0987654321', 'label': 'Customer Service 2'},
-    {'number': '0555555555', 'label': 'WhatsApp Support'},
+    {'number': '0555555555', 'label': 'Customer Service 3'}, //ali
   ];
 
   @override
@@ -109,25 +109,31 @@ class _MyBillsState extends State<MyBills> {
                         )
                       : Column(
                           children: [
-                            ElevatedButton(
-                              onPressed: _showContactDialog,
-                              style: ButtonStyle(
-                                backgroundColor: WidgetStateProperty.all<Color>(AppColors.primary),
-                                padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-                                   EdgeInsets.symmetric(horizontal: 20.h, vertical: 10.h),
-                                ),
+                            Container(
+                              margin: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(18),
                               ),
-                              child:   Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(AppCubit.get(context).isArabic ? ' لإلغاء الطلب' : 'Contact Us to Cancel Order',
-                                      style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white)),
-                                  const SizedBox(width: 5,),
-                                  const Icon(Icons.phone, color: AppColors.hint),
-                                ],
+                              child: ElevatedButton(
+                                onPressed: _showContactDialog,
+                                style: ButtonStyle(
+                                  backgroundColor: WidgetStateProperty.all<Color>(AppColors.primary),
+                                  padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+                                     EdgeInsets.symmetric(horizontal: 20.h, vertical: 10.h),
+                                  ),
+                                ),
+                                child:   Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(AppCubit.get(context).isArabic ? ' لإلغاء الطلب' : 'Contact Us to Cancel Order',
+                                        style: const TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white)),
+                                    const SizedBox(width: 5,),
+                                    const Icon(Icons.phone, color: AppColors.hint),
+                                  ],
+                                ),
                               ),
                             ),
                             Expanded(
@@ -383,16 +389,23 @@ class _MyBillsState extends State<MyBills> {
             leading: const Icon(Icons.phone, color: Colors.green),
             title: Text(contact['label']!),
             subtitle: Text(contact['number']!),
-            trailing: IconButton(
-              icon: const Icon(Icons.call, color: Colors.green),
-              onPressed: () => _makePhoneCall(contact['number']!),
-            ),
+            // trailing: IconButton(
+            //   icon: const Icon(Icons.call, color: Colors.green),
+            //   onPressed: () => _makePhoneCall(contact['number']!),
+            // ),
           )).toList(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(AppCubit.get(context).isArabic ? 'إغلاق' : 'Close'),
+            child: Text(
+                AppCubit.get(context).isArabic ? 'إغلاق' : 'Close',
+              style: TextStyle(
+                color: AppColors.primary,
+                fontWeight: FontWeight.bold,
+                fontSize: 18.sp
+              ),
+            ),
           ),
         ],
       ),

@@ -183,7 +183,6 @@ class _MainHomeScreenState extends State<MainHomeScreen> with TickerProviderStat
                   ),
 
                   ///floating action
-
                   floatingActionButton: FloatingActionButton.extended(
                     heroTag: "btn1",
                     backgroundColor: Colors.white,
@@ -211,6 +210,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with TickerProviderStat
                       size: 30,
                     ),
                   ),
+                  //floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,  //ali
 
                   body: TabBarView(
                     //controller: _tabcontroller,
