@@ -61,4 +61,14 @@ class LoginCubit extends Cubit<LoginStates> {
         isPassword ? Icons.visibility_outlined : Icons.visibility_off_outlined;
     emit(ChangePasswordVisibiltyState());
   }
+
+  Future<void> sendPasswordResetEmail(String email) async {
+    emit(LoginLoadingState());
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+      emit(PasswordResetSentState());
+    } on FirebaseAuthException catch (e) {
+      emit(LoginErrorState(e.message ?? 'Failed to send reset email'));
+    }
+  }
 }

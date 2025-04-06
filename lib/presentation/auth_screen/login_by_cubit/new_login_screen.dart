@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -314,6 +315,29 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ),
                                   ),
                                 ),
+
+                                const SizedBox(
+                                  height: 10,
+                                ),
+
+                                TextButton(
+                                  onPressed: () {
+                                    _showForgotPasswordDialog(context);
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                        border: Border(
+                                          bottom: BorderSide(color: AppColors.primary, width: 1),
+                                        )),
+                                    child: Text(
+                                      AppCubit.get(context).isArabic
+                                          ? 'نسيت كلمة المرور؟'
+                                          : 'Forgot Password?',
+                                      style: kBodyText.copyWith(
+                                          color: AppColors.primary, fontSize: 15),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -330,6 +354,86 @@ class _LoginScreenState extends State<LoginScreen> {
           });
         },
       ),
+    );
+  }
+
+  void _showForgotPasswordDialog(BuildContext context) {
+    TextEditingController emailController = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(
+            AppCubit.get(context).isArabic
+                ? 'إعادة تعيين كلمة المرور'
+                : 'Reset Password',
+            style: TextStyle(color: AppColors.primary),
+          ),
+          content: Form(
+            key: formKey,
+            child: TextFormField(
+              controller: emailController,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return AppCubit.get(context).isArabic
+                      ? 'الرجاء إدخال البريد الإلكتروني'
+                      : 'Please enter your email';
+                }
+                if (!ValidationUtils.isValidEmail(value)) {
+                  return AppCubit.get(context).isArabic
+                      ? 'البريد الإلكتروني غير صالح'
+                      : 'Invalid email format';
+                }
+                return null;
+              },
+              decoration: InputDecoration(
+                labelText: AppCubit.get(context).isArabic
+                    ? 'البريد الإلكتروني'
+                    : 'Email',
+                prefixIcon: Icon(Icons.email, color: AppColors.primary),
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(
+                AppCubit.get(context).isArabic ? 'إلغاء' : 'Cancel',
+                style: const TextStyle(color: Colors.grey),
+              ),
+            ),
+            TextButton(
+              onPressed: () async {
+                if (formKey.currentState!.validate()) {
+                  try {
+                    await FirebaseAuth.instance.sendPasswordResetEmail(
+                        email: emailController.text.trim());
+                    Navigator.pop(context);
+                    Constants.showToast(
+                      msg: AppCubit.get(context).isArabic
+                          ? 'تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني'
+                          : 'Password reset link sent to your email',
+                    );
+                  } on FirebaseAuthException catch (e) {
+                    Navigator.pop(context);
+                    Constants.showToast(
+                      msg: AppCubit.get(context).isArabic
+                          ? 'حدث خطأ: ${e.message}'
+                          : 'Error: ${e.message}',
+                    );
+                  }
+                }
+              },
+              child: Text(
+                AppCubit.get(context).isArabic ? 'إرسال' : 'Send',
+                style: TextStyle(color: AppColors.primary),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

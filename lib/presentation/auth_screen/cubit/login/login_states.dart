@@ -17,3 +17,8 @@ class LoginErrorState extends LoginStates {
 }
 
 class ChangePasswordVisibiltyState extends LoginStates {}
+
+class PasswordResetSentState extends LoginStates {
+  @override
+  List<Object?> get props => [];
+}
