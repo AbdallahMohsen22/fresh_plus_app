@@ -1,0 +1,198 @@
+import 'dart:collection';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import '../../../../../../core/utils/icon_brocken.dart';
+import 'package:new_fresh_plus/database/my_database.dart';
+import '../../models/models/order_model/list_order_model.dart';
+import '../../models/models/products_models/product_model.dart';
+import '../../widget/widgets/material_widgets/default_line_widget.dart';
+import '../../widget/widgets/material_widgets/navigate_widget.dart';
+
+import 'filter/date_filter_data.dart';
+
+class AdminShowAllOrdersForDay extends StatefulWidget {
+  var selectedDate;
+  String countryId;
+  String cityId;
+  AdminShowAllOrdersForDay({
+    required this.selectedDate,
+    required this.countryId,
+    required this.cityId,
+  });
+  @override
+  State<AdminShowAllOrdersForDay> createState() =>
+      _AdminShowAllOrdersForDayState();
+}
+
+class _AdminShowAllOrdersForDayState extends State<AdminShowAllOrdersForDay> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            onPressed: () {
+              navigateTo(
+                  context,
+                  DateFilterData(
+                    countryId: widget.countryId,
+                    cityId: widget.cityId,
+                  ));
+            },
+            icon: const Icon(IconBroken.Filter),
+          )
+        ],
+      ),
+      body: Column(children: [
+        const Padding(
+          padding: EdgeInsets.only(bottom: 20.0),
+          child: Text(
+            'جميع منتجات اليوم في هذا القسم',
+            style: TextStyle(
+              color: Colors.green,
+            ),
+          ),
+        ),
+        const SizedBox(
+          height: 20,
+        ),
+        Expanded(
+            child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: StreamBuilder<QuerySnapshot<OrderListModel>>(
+            stream: MyDataBase.getAdminTestOrderList(
+                widget.countryId, widget.cityId, widget.selectedDate),
+            builder: (buildContext, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+              if (snapshot.hasError) {
+                return const Center(
+                  child: Column(
+                    children: [
+                      Text('Error Loading Tasks ,'
+                          'Try again Later'),
+                    ],
+                  ),
+                );
+              }
+
+              var tasks = snapshot.data?.docs.map((doc) => doc.data()).toList();
+
+              List<dynamic> products =
+                  getAllProductsFromOrderListsWithoutRepeatingIds(tasks!);
+
+              return tasks.isEmpty
+                  ? const Center(
+                      child: SingleChildScrollView(
+                        physics: BouncingScrollPhysics(),
+                        child: Column(
+                          children: [
+                            Icon(
+                              IconBroken.Paper,
+                              size: 150,
+                              color: Colors.green,
+                            ),
+                            SizedBox(
+                              height: 20.0,
+                            ),
+                            Text(
+                              'No Orders Today',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 25,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : Column(
+                      children: [
+                        Expanded(
+                            child: ListView.builder(
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: products.length,
+                          itemBuilder: (context, index) {
+                            return Padding(
+                              padding: const EdgeInsets.all(2.0),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          products[index].arabicName,
+                                          style:
+                                              const TextStyle(fontSize: 15.0),
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      products[index].priceDes != ""
+                                          ? Text(
+                                              '${double.parse(products[index].size) * double.parse(products[index].priceDes)}',
+                                              style: const TextStyle(
+                                                  fontSize: 15.0),
+                                            )
+                                          : Text(
+                                              '${double.parse(products[index].size) * double.parse(products[index].price)}',
+                                              style: const TextStyle(
+                                                  fontSize: 15.0),
+                                            ),
+                                      const Spacer(),
+                                      Text(
+                                        '${products[index].size}',
+                                        style: const TextStyle(fontSize: 15.0),
+                                      ),
+                                      Text(
+                                        ' \t ${products[index].unit}',
+                                        style: const TextStyle(fontSize: 15.0),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(
+                                    height: 7.0,
+                                  ),
+                                  defaultLine(),
+                                ],
+                              ),
+                            );
+                          },
+                        )),
+                      ],
+                    );
+            },
+          ),
+        ))
+      ]),
+    );
+  }
+
+  List<ProductModel> getAllProductsFromOrderListsWithoutRepeatingIds(
+      List<OrderListModel> orderLists) {
+    Set<String> productIds = HashSet();
+    List<ProductModel> products = [];
+
+    for (OrderListModel orderList in orderLists) {
+      for (ProductModel product in orderList.productsList!) {
+        String productId = product.id!;
+        if (!productIds.contains(productId)) {
+          products.add(product);
+          productIds.add(productId);
+        } else {
+          for (int i = 0; i < products.length; i++) {
+            if (products[i].id == productId) {
+              products[i].size = "${double.parse(products[i].size!) + double.parse(product.size!)}";
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    return products;
+  }
+}

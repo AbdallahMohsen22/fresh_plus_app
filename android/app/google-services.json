@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "817333658918",
+    "firebase_url": "https://souq-alex-default-rtdb.firebaseio.com",
+    "project_id": "souq-alex",
+    "storage_bucket": "souq-alex.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:817333658918:android:7022cb1f8e45f3721a4de7",
+        "android_client_info": {
+          "package_name": "com.obitoo.new_fresh_plus"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "817333658918-4epo5i9bluvpm0oduud215mcatocquce.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClGHLABUrcHqQeU6I68sB-jtCF3lR0F3o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "817333658918-4epo5i9bluvpm0oduud215mcatocquce.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "817333658918-m4bdueprfi7jq31lutnv62hpgpnk79np.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.untitled1"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

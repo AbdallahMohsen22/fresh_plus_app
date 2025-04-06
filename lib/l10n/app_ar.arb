@@ -1,0 +1,61 @@
+{
+  "app_title": "فريش +",
+  "search_hint": "البحث",
+  "email_hint": "البريد اﻷلكتروني",
+  "password_hint":"الرقم السري",
+  "name_hint": "الاسم",
+  "username_hint": "اسم المستخدم",
+  "register_button": "انشاء الحساب",
+  "login_button": "تسجيل الدخول",
+  "have_account_tab": "تمتلك حساب بالفعل ؟",
+  "create_account_tab": "انشاء حساب جديد؟",
+  "home_tab": "الرئيسية",
+  "order_tab": "الطلبات",
+  "wishlist_tab": "الرغبات",
+  "profile_tab": "معلوماتي",
+  "category": "اﻷقسام",
+  "special_offers": "العروض المميزة",
+  "edit_profile": "تعديل البيانات",
+  "about_us": "معلوماتنا",
+  "app_mode": "الثيمات",
+  "language": "اللغه",
+  "logout": "تسجيل الخروج",
+  "add_new_category": "تسجيل قسم جديد",
+  "add_new_product": "تسجيل منتج جديد",
+  "select_lang": "اختيار اللغة",
+  "close": "اغلاق",
+  "saudi_arabia": "Saudi Arabia",
+  "egypt": "Egypt",
+  "emirates": "Emirates",
+  "kuwait": "ElKuwait",
+  "qatar": "Qatar",
+  "gadaId": "Gada",
+  "riyadId": "Riyad",
+  "dammamId": "ElDammam",
+  "makaId": "Maka",
+  "madinaId": "ElMadina",
+  "cairo": "Cairo",
+  "alex": "Alex",
+  "abuZabi": "Abu Zabi",
+  "dubai": "Dubai",
+  "kuwaitCity": "ElKuwait",
+  "eldoha": "ElDoha",
+  "ok_button": "نعم",
+  "cancel_button": "لا",
+  "add_to_bag_button": "اضافه ",
+  "see_all_user_button": "كل المستخدمين",
+  "add_wishlist_text": "اضف بعض المنتجات الى قائمه رغباتك",
+  "add_orders_text": "اضف بعض المنتجات الى قائمه طلباتك",
+  "order_button": "طلب المنتج",
+  "add_bag_text": "اضف بعض المشتريات للحقيبه",
+  "change_password_tab": "تغيير كلمه السر",
+  "most_order_text": "اﻷكثر طلبا"
+
+
+
+
+
+
+
+
+}

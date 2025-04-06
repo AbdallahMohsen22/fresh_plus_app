@@ -1,0 +1,110 @@
+name: new_fresh_plus
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 1.0.2
+
+environment:
+  sdk: ^3.5.3
+
+dependencies:
+  cached_network_image: ^3.4.1
+  carousel_slider: ^5.0.0
+  cloud_firestore: ^5.4.4
+  cupertino_icons: ^1.0.8
+  easy_date_timeline: ^1.1.3
+  firebase_auth: ^5.3.1
+  firebase_core: ^3.6.0
+  firebase_storage: ^12.3.2
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^8.1.6
+  flutter_localizations:
+    sdk: flutter
+  flutter_screenutil: ^5.9.3
+  flutter_slidable: ^3.1.1
+  flutter_spinkit: ^5.2.1
+  fluttertoast: ^8.2.8
+  font_awesome_flutter: ^10.7.0
+  hexcolor: ^3.0.1
+  http: ^1.2.2
+  iconly: ^1.0.1
+  image_picker: ^1.1.2
+  # internet_connection_checker: ^1.0.0+1
+  intl: any
+  location: null
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_launcher_icons: "^0.14.1"
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: 'assets/images/logo.png' #assets\images\logo.png
+  remove_alpha_ios: true
+  min_sdk_android: 21 # android min sdk min:16, default 21
+  adaptive_icon_foreground: 'assets/images/logo.png'
+  adaptive_icon_background: '#FFFFFF'
+
+
+# flutter_launcher_icons:
+#   android: "launcher_icon"
+#   ios: true
+#   image_path: "assets/images/logo.png"
+#   min_sdk_android: 23 
+#   web:
+#     generate: true
+#     image_path: "assets/images/logo.png"
+#     background_color: "#hexcode"
+#     theme_color: "#hexcode"
+#   windows:
+#     generate: true
+#     image_path: "assets/images/logo.png"
+#     icon_size: 48 # min:48, max:256, default: 48
+#   macos:
+#     generate: true
+#     image_path: "assets/images/logo.png"
+
+flutter:
+  generate: true
+
+  uses-material-design: true
+  assets:
+    - assets/images/backGnew.jpg
+    - assets/images/logo.png
+    - assets/images/new_logo.png
+    - assets/images/orange_logo.png
+    - assets/images/splash.jpeg
+    - assets/.env
+
+  fonts:
+    - family: Jannah
+      fonts:
+        - asset: assets/fonts/jannah.ttf
+          weight: 700
+    - family: IconBroken
+      fonts:
+        - asset: assets/fonts/icons.ttf
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Black.ttf
+          weight: 900
+        - asset: assets/fonts/Tajawal-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tajawal-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Tajawal-ExtraLight.ttf
+          weight: 200
