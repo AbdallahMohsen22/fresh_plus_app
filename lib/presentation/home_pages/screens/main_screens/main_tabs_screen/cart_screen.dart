@@ -90,7 +90,7 @@ class _CartScreenState extends State<CartScreen> {
                       }
 
                       var posts =
-                      snapshot.data?.docs.map((doc) => doc.data()).toList();
+                          snapshot.data?.docs.map((doc) => doc.data()).toList();
                       int totalScores = 0;
                       // double totalScores2 = 0.0;
 
@@ -102,331 +102,286 @@ class _CartScreenState extends State<CartScreen> {
                       });
                       return posts.isEmpty
                           ? Center(
-                          child: SingleChildScrollView(
+                              child: SingleChildScrollView(
+                                  physics: const BouncingScrollPhysics(),
+                                  child: Column(
+                                    children: [
+                                      const Icon(
+                                        Icons.shopping_cart_rounded,
+                                        size: 150,
+                                        color: Colors.black,
+                                      ),
+                                      const SizedBox(
+                                        height: 20.0,
+                                      ),
+                                      Text(
+                                        AppCubit.get(context).isArabic
+                                            ? "اضف بعض المنتجات الى حقيبتك"
+                                            : 'Add Some Products To Your Bag',
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 25,
+                                        ),
+                                      ),
+                                    ],
+                                  )))
+                          : SingleChildScrollView(
                               physics: const BouncingScrollPhysics(),
                               child: Column(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(
-                                    Icons.shopping_cart_rounded,
-                                    size: 150,
-                                    color: Colors.black,
+                                  GridView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCountAndFixedHeight(
+                                      mainAxisSpacing: 10.0,
+                                      crossAxisSpacing: 10,
+                                      height: height(context) * 0.3,
+                                      //childAspectRatio:  MediaQuery.of(context).size.width / (MediaQuery.of(context).size.height/1),
+                                      crossAxisCount: (MediaQuery.of(context)
+                                                  .size
+                                                  .width >
+                                              1200)
+                                          ? 6
+                                          : (MediaQuery.of(context).size.width >
+                                                  850)
+                                              ? 4
+                                              : 2,
+                                    ),
+                                    itemBuilder: (_, index) {
+                                      return OrderProductItem(
+                                        posts[index],
+                                        index: index,
+                                      );
+                                    },
+                                    itemCount: posts.length,
                                   ),
                                   const SizedBox(
                                     height: 20.0,
                                   ),
-                                  Text(
-                                    AppCubit.get(context).isArabic
-                                        ? "اضف بعض المنتجات الى حقيبتك"
-                                        : 'Add Some Products To Your Bag',
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 25,
-                                    ),
-                                  ),
-                                ],
-                              )))
-                          : SingleChildScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            GridView.builder(
-                              shrinkWrap: true,
-                              physics:
-                              const NeverScrollableScrollPhysics(),
-                              gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCountAndFixedHeight(
-                                mainAxisSpacing: 10.0,
-                                crossAxisSpacing: 10,
-                                height: height(context) * 0.3,
-                                //childAspectRatio:  MediaQuery.of(context).size.width / (MediaQuery.of(context).size.height/1),
-                                crossAxisCount: (MediaQuery.of(context)
-                                    .size
-                                    .width >
-                                    1200)
-                                    ? 6
-                                    : (MediaQuery.of(context).size.width >
-                                    850)
-                                    ? 4
-                                    : 2,
-                              ),
-                              itemBuilder: (_, index) {
-                                return OrderProductItem(
-                                  posts[index],
-                                  index: index,
-                                );
-                              },
-                              itemCount: posts.length,
-                            ),
-                            const SizedBox(
-                              height: 20.0,
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  AppCubit.get(context).isArabic
-                                      ? 'اليوم المحدد :'
-                                      : 'Delivery day:',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: AppColors.primary,
-                                      fontSize: 17.0),
-                                ),
-                                const Spacer(),
-                                InkWell(
-                                  onTap: () {
-                                    showTaskDatePicker();
-                                  },
-                                  child: Text(
-                                    MyDateUtils.formatTaskDate(
-                                        selectedDate),
-                                    style: TextStyle(
-                                        fontSize: 18.0,
-                                        color: Theme.of(context)
-                                            .primaryColor),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 10.0,
-                            ),
-                            DropdownButtonFormField<String>(
-                                style:
-                                const TextStyle(color: Colors.white),
-                                decoration: InputDecoration(
-                                  contentPadding:
-                                  const EdgeInsets.symmetric(
-                                      vertical: 20),
-                                  border: OutlineInputBorder(
-                                      borderRadius:
-                                      BorderRadius.circular(20.0)),
-                                  labelText:
-                                  AppCubit.get(context).isArabic
-                                      ? 'اختر وقت التسليم'
-                                      : 'Choose Delivery Time',
-                                  labelStyle: const TextStyle(
-                                      color: Colors.green),
-                                  hintStyle:
-                                  const TextStyle(color: Colors.grey),
-                                  prefixIcon: const Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 20),
-                                    child: Icon(
-                                      IconlyBroken.times_quare,
-                                      color: Colors.green,
-                                      size: 20,
-                                    ),
-                                  ),
-                                ),
-                                value: timeValue,
-                                items: timeList.map((cat) {
-                                  return DropdownMenuItem<String>(
-                                      value: cat,
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            cat,
-                                            style: const TextStyle(
-                                                fontSize: 17.0,
-                                                color: Colors.black),
-                                          ),
-                                          const SizedBox(
-                                            width: 10,
-                                          ),
-                                        ],
-                                      ));
-                                }).toList(),
-                                onChanged: (item) {
-                                  if (item == null) return;
-                                  setState(() {
-                                    timeValue = item;
-                                    timeController.text = timeValue;
-                                  });
-                                }),
-                            const SizedBox(
-                              height: 10.0,
-                            ),
-                            FloatingActionButton.extended(
-                              heroTag: "btn1",
-                              backgroundColor: AppColors.primary,
-                              shape: StadiumBorder(
-                                side: BorderSide(
-                                    color: AppColors.primary, width: 4),
-                              ),
-                              onPressed: () {
-                                ///work to copy all doc
-                                ///MyDataBase.copyAllDocuments(sourceCollectionPath, destinationCollectionPathAdminOrder);
-
-                                DialogUtils.showMessage(
-                                    context,
-                                    AppCubit.get(context).isArabic
-                                        ? 'تاكد من انك اضفت كل المنتجات التي ترغب بها \n هل انت متاكد من طلب هذه المنتجات ؟'
-                                        : 'Make sure you have added all the products you want \n Are you sure to order these products?',
-                                    posActionTitle:
-                                    AppCubit.get(context).isArabic
-                                        ? 'نعم'
-                                        : 'yes', posAction: () async {
-                                  // OrderListModel orderList =
-                                  //     OrderListModel(
-                                  //   address: SharedData.user!.address,
-                                  //   userName: SharedData.user!.fullName,
-                                  //   userPhone:
-                                  //       SharedData.user!.phoneNumber,
-                                  //   dateTime: selectedDate,
-                                  //   longitude: SharedData.user!.longitude,
-                                  //   latitude: SharedData.user!.latitude,
-                                  //   orderTotalPrice: "$totalScores",
-                                  //   priceWithoutTax:
-                                  //       "${(((totalScores * 100) / 115)).toStringAsFixed(3)}",
-                                  //   salesTax:
-                                  //       "${((totalScores) - ((totalScores * 100) / 115)).toStringAsFixed(3)}",
-                                  //   dayOfOrder: DateTime.now(),
-                                  //   deliveryPrice:
-                                  //       totalScores <= 249 ? "20" : "0",
-                                  //   productsList: posts,
-                                  //   userId: SharedData.user!.id,
-                                  //   time: timeController.text == ""
-                                  //       ? '11 AM'
-                                  //       : timeController.text,
-                                  //   commercialRecord: "4030189110",
-                                  //   taxNumber: "3021078072",
-                                  //   isPaid: "تم الدفع",
-                                  // );
-
-                                  // لم يتم الدفع
-                                  OrderListModel notPaidOrderList =
-                                  OrderListModel(
-                                    address: SharedData.user!.address,
-                                    userName: SharedData.user!.fullName,
-                                    userPhone: SharedData.user!.phoneNumber,
-                                    dateTime: selectedDate,
-                                    longitude: SharedData.user!.longitude,
-                                    latitude: SharedData.user!.latitude,
-                                    orderTotalPrice: "$totalScores",
-                                    priceWithoutTax: "${(((totalScores * 100) / 115)).toStringAsFixed(3)}",
-                                    salesTax: "${((totalScores) - ((totalScores * 100) / 115)).toStringAsFixed(3)}",
-                                    dayOfOrder: DateTime.now(),
-                                    deliveryPrice:
-                                    totalScores <= 249 ? "20" : "0",
-                                    productsList: posts,
-                                    userId: SharedData.user!.id,
-                                    time: timeController.text == ""
-                                        ? '11 AM'
-                                        : timeController.text,
-                                    commercialRecord: "4030189110",
-                                    taxNumber: "3021078072",
-                                    isPaid: "الدفع عند الاستلام",
-                                  );
-
-                                  if (DateTime.now().isBefore(
-                                      selectedDate.subtract(
-                                          const Duration(hours: 2)))) {
-                                    DialogUtils.showMessage(
-                                        context,
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
                                         AppCubit.get(context).isArabic
-                                            ? 'من فضلك قوم بالدفع اولا '
-                                            : 'Please Pay First',
-                                        posActionTitle:
-                                        AppCubit.get(context).isArabic
-                                            ? 'الدفع الان'
-                                            : 'Pay Now',
-                                        negActionTitle: AppCubit.get(
-                                            context)
-                                            .isArabic
-                                            ? "الدفع عند الاستلام "
-                                            : 'Paiement when recieving',
-                                        negAction: () async {
-                                          bool isSuccess = await MyDataBase
-                                              .createByListOrderForAdmin(
-                                              notPaidOrderList,
-                                              SharedData.user!.countryId!,
-                                              SharedData.user!.cityID!);
+                                            ? 'اليوم المحدد :'
+                                            : 'Delivery day:',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color: AppColors.primary,
+                                            fontSize: 17.0),
+                                      ),
+                                      const Spacer(),
+                                      InkWell(
+                                        onTap: () {
+                                          showTaskDatePicker();
+                                        },
+                                        child: Text(
+                                          MyDateUtils.formatTaskDate(
+                                              selectedDate),
+                                          style: TextStyle(
+                                              fontSize: 18.0,
+                                              color: Theme.of(context)
+                                                  .primaryColor),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(
+                                    height: 10.0,
+                                  ),
+                                  DropdownButtonFormField<String>(
+                                      style:
+                                          const TextStyle(color: Colors.white),
+                                      decoration: InputDecoration(
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                                vertical: 20),
+                                        border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(20.0)),
+                                        labelText:
+                                            AppCubit.get(context).isArabic
+                                                ? 'اختر وقت التسليم'
+                                                : 'Choose Delivery Time',
+                                        labelStyle: const TextStyle(
+                                            color: Colors.green),
+                                        hintStyle:
+                                            const TextStyle(color: Colors.grey),
+                                        prefixIcon: const Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 20),
+                                          child: Icon(
+                                            IconlyBroken.times_quare,
+                                            color: Colors.green,
+                                            size: 20,
+                                          ),
+                                        ),
+                                      ),
+                                      value: timeValue,
+                                      items: timeList.map((cat) {
+                                        return DropdownMenuItem<String>(
+                                            value: cat,
+                                            child: Row(
+                                              children: [
+                                                Text(
+                                                  cat,
+                                                  style: const TextStyle(
+                                                      fontSize: 17.0,
+                                                      color: Colors.black),
+                                                ),
+                                                const SizedBox(
+                                                  width: 10,
+                                                ),
+                                              ],
+                                            ));
+                                      }).toList(),
+                                      onChanged: (item) {
+                                        if (item == null) return;
+                                        setState(() {
+                                          timeValue = item;
+                                          timeController.text = timeValue;
+                                        });
+                                      }),
+                                  const SizedBox(
+                                    height: 10.0,
+                                  ),
+                                  FloatingActionButton.extended(
+                                    heroTag: "btn1",
+                                    backgroundColor: AppColors.primary,
+                                    shape: StadiumBorder(
+                                      side: BorderSide(
+                                          color: AppColors.primary, width: 4),
+                                    ),
+                                    onPressed: () {
+                                      ///work to copy all doc
+                                      ///MyDataBase.copyAllDocuments(sourceCollectionPath, destinationCollectionPathAdminOrder);
 
-                                          if (isSuccess) {
-
-
-                                            Constants.showToast(
-                                                msg: AppCubit.get(context).isArabic
-                                                    ? 'تم الطلب بنجاح'
-                                                    : 'The request was completed successfully');
-
-                                            navigateTo(context, ReceiptScreen(orderListModel: notPaidOrderList));
-
-                                            /// Clear the cart
-                                            await MyDataBase.clearCart();
-                                          }
-                                        }, posAction: () async {
                                       DialogUtils.showMessage(
                                           context,
                                           AppCubit.get(context).isArabic
-                                              ? "هذا الخيار سيتاح قريبا"
-                                              : "This option will be available soon",
+                                              ? 'تاكد من انك اضفت كل المنتجات التي ترغب بها \n هل انت متاكد من طلب هذه المنتجات ؟'
+                                              : 'Make sure you have added all the products you want \n Are you sure to order these products?',
+                                          posActionTitle:
+                                              AppCubit.get(context).isArabic
+                                                  ? 'نعم'
+                                                  : 'yes', posAction: () async {
+
+                                        // لم يتم الدفع
+                                        OrderListModel notPaidOrderList =
+                                        OrderListModel(
+                                          address: SharedData.user!.address,
+                                          userName: SharedData.user!.fullName,
+                                          userPhone: SharedData.user!.phoneNumber,
+                                          dateTime: selectedDate,
+                                          longitude: SharedData.user!.longitude,
+                                          latitude: SharedData.user!.latitude,
+                                          orderTotalPrice: "$totalScores",
+                                          priceWithoutTax: "${(((totalScores * 100) / 115)).toStringAsFixed(3)}",
+                                          salesTax: "${((totalScores) - ((totalScores * 100) / 115)).toStringAsFixed(3)}",
+                                          dayOfOrder: DateTime.now(),
+                                          deliveryPrice: totalScores <= 249 ? "20" : "0",
+                                          productsList: posts,
+                                          userId: SharedData.user!.id,
+                                          time: timeController.text == "" ? '11 AM' : timeController.text,
+                                          commercialRecord: "4030189110",
+                                          taxNumber: "3021078072",
+                                          isPaid: "الدفع عند الاستلام",
+                                        );
+
+                                        /// Get midnight of the day 11:59 PM
+                                        final cutoffTime = DateTime(
+                                            selectedDate.year,
+                                            selectedDate.month,
+                                            selectedDate.day - 1,
+                                            23, 59
+                                        );
+
+                                        if (DateTime.now().isBefore(cutoffTime)) {
+                                          DialogUtils.showMessage(
+                                              context,
+                                              AppCubit.get(context).isArabic
+                                                  ? 'من فضلك قوم بالدفع اولا '
+                                                  : 'Please Pay First',
+                                              posActionTitle:
+                                                  AppCubit.get(context).isArabic
+                                                      ? 'الدفع الان'
+                                                      : 'Pay Now',
+                                              negActionTitle: AppCubit.get(context).isArabic
+                                                  ? "الدفع عند الاستلام "
+                                                  : 'Paiement when recieving',
+                                              negAction: () async {
+                                            bool isSuccess = await MyDataBase
+                                                .createByListOrderForAdmin(
+                                                    notPaidOrderList,
+                                                    SharedData.user!.countryId!,
+                                                    SharedData.user!.cityID!);
+
+                                            if (isSuccess) {
+
+
+                                              Constants.showToast(
+                                                  msg: AppCubit.get(context).isArabic
+                                                      ? 'تم الطلب بنجاح'
+                                                      : 'The request was completed successfully');
+
+                                              navigateTo(context, ReceiptScreen(orderListModel: notPaidOrderList));
+
+                                              /// Clear the cart
+                                              await MyDataBase.clearCart();
+                                            }
+                                          }, posAction: () async {
+                                            DialogUtils.showMessage(
+                                                context,
+                                                AppCubit.get(context).isArabic
+                                                    ? "هذا الخيار سيتاح قريبا"
+                                                    : "This option will be available soon",
+                                                negActionTitle:
+                                                    AppCubit.get(context)
+                                                            .isArabic
+                                                        ? "نعم"
+                                                        : "yes");
+
+                                          });
+                                        } else {
+                                          DialogUtils.showMessage(
+                                              context,
+                                              AppCubit.get(context).isArabic
+                                                  ? 'من فضلك قم بتغيير اليوم,\n يرجي العلم انه اذا كان اليوم المحدد هو الغد تاكد من استكمال طلبك قبل الساعه\n 12 منتصف الليل '
+                                                  : 'Please change the day.\n Please note that if the specified day is tomorrow, make sure to complete your Order before \n 12 Midnight',
+                                              posActionTitle:
+                                                  AppCubit.get(context).isArabic
+                                                      ? 'نعم'
+                                                      : 'ok ');
+                                        }
+                                      },
                                           negActionTitle:
-                                          AppCubit.get(context)
-                                              .isArabic
-                                              ? "نعم"
-                                              : "yes");
-
-                                      // await PaymentManager.makePayment(
-                                      //     totalScores, "EGP");
-                                      // await MyDataBase
-                                      //     .createByListOrderForAdmin(
-                                      //         orderList,
-                                      //         SharedData.user!.countryId!,
-                                      //         SharedData.user!.cityID!);
-
-                                      // Constants.showToast(
-                                      //     msg: AppCubit.get(context)
-                                      //             .isArabic
-                                      //         ? 'تم الطلب بنجاح'
-                                      //         : 'The request was completed successfully');
-
-                                      // navigateTo(
-                                      //     context,
-                                      //     ReceiptScreen(
-                                      //         orderListModel: orderList));
-
-                                      //showCustomDialog(orderList);
-                                    });
-                                  } else {
-                                    DialogUtils.showMessage(
-                                        context,
-                                        AppCubit.get(context).isArabic
-                                            ? 'من فضلك قم بتغيير اليوم,\n يرجي العلم انه اذا كان اليوم المحدد هو الغد تاكد من استكمال طلبك قبل الساعه\n 10 مساءً '
-                                            : 'Please change the day.\n Please note that if the specified day is tomorrow, make sure to complete your Order before \n 10 p.m.',
-                                        posActionTitle:
-                                        AppCubit.get(context).isArabic
-                                            ? 'نعم'
-                                            : 'ok ');
-                                  }
-                                },
-                                    negActionTitle:
-                                    AppCubit.get(context).isArabic
-                                        ? 'لا'
-                                        : 'No',
-                                    negAction: () {});
-                              },
-                              label: Text(
-                                AppCubit.get(context).isArabic
-                                    ? "طلب المنتجات"
-                                    : 'Order The Products',
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 15.0,
-                                    fontWeight: FontWeight.bold),
+                                              AppCubit.get(context).isArabic
+                                                  ? 'لا'
+                                                  : 'No',
+                                          negAction: () {});
+                                    },
+                                    label: Text(
+                                      AppCubit.get(context).isArabic
+                                          ? "طلب المنتجات"
+                                          : 'Order The Products',
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 15.0,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    icon: const Icon(
+                                      IconlyBold.document,
+                                      color: Colors.white,
+                                      size: 30,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              icon: const Icon(
-                                IconlyBold.document,
-                                color: Colors.white,
-                                size: 30,
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
+                            );
                     },
                   ),
                 ),
@@ -434,22 +389,6 @@ class _CartScreenState extends State<CartScreen> {
                   height: 15.0,
                 ),
 
-                /*
-              Container(
-                width: double.infinity,
-                height: 45.0,
-                child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      primary: Colors.green,
-                    ),
-                    onPressed: (){
-                  showCustomDialog();
-                }, child: Text(
-                  'اطلب المنتجات'
-                )),
-              ),
-
-               */
                 const SizedBox(
                   height: 20.0,
                 )

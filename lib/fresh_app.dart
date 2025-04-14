@@ -44,7 +44,7 @@ class FreshPlusApp extends StatelessWidget {
             theme:appTheme(),
             debugShowCheckedModeBanner: false,
             //onGenerateRoute: AppRoutes.onGenerateRoute,
-            home:SplashScreen(),
+            home:const SplashScreen(),
           ));
         },
         //child:

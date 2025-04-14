@@ -291,6 +291,34 @@ class _LoginScreenState extends State<LoginScreen> {
                                 const SizedBox(
                                   height: 10,
                                 ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    TextButton(
+                                      onPressed: () {
+                                        _showForgotPasswordDialog(context);
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            border: Border(
+                                              bottom: BorderSide(color: AppColors.primary, width: 1),
+                                            )),
+                                        child: Text(
+                                          AppCubit.get(context).isArabic
+                                              ? 'نسيت كلمة المرور؟'
+                                              : 'Forgot Password?',
+                                          style: kBodyText.copyWith(
+                                              color: AppColors.primary, fontSize: 15),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+
+                                const SizedBox(
+                                  height: 10,
+                                ),
+
                                 TextButton(
                                   onPressed: () {
                                     showDialog(
@@ -316,28 +344,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 ),
 
-                                const SizedBox(
-                                  height: 10,
-                                ),
 
-                                TextButton(
-                                  onPressed: () {
-                                    _showForgotPasswordDialog(context);
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                        border: Border(
-                                          bottom: BorderSide(color: AppColors.primary, width: 1),
-                                        )),
-                                    child: Text(
-                                      AppCubit.get(context).isArabic
-                                          ? 'نسيت كلمة المرور؟'
-                                          : 'Forgot Password?',
-                                      style: kBodyText.copyWith(
-                                          color: AppColors.primary, fontSize: 15),
-                                    ),
-                                  ),
-                                ),
+
                               ],
                             ),
                           ),

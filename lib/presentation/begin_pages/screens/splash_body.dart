@@ -21,8 +21,8 @@ class _SplashBodyState extends State<SplashBody>
 
   _goNext() =>
    !isLoggedInUser? 
-    navigateAndFinish(context, FirstShowScreen()) :
-    navigateAndFinish(context, MainHomeScreen());
+    navigateAndFinish(context, const FirstShowScreen()) :
+    navigateAndFinish(context, const MainHomeScreen());
 
    
   _startDelay() {

@@ -46,7 +46,7 @@ class _SettingScreenState extends State<SettingScreen> {
     } else if (value == 3) {
       url = "https://freshplus-sa.com/";
     } else if (value == 4) {
-      url = "mailto:info@tv-adviser.com";
+      url = "mailto:info@FreshPlus-sa.com";
     }else if (value == 5) {
       url = "https://eauthenticate.saudibusiness.gov.sa/certificate-details";
     }
@@ -252,7 +252,22 @@ bool isVisible =false;
                                 ],
                               ),
                             ),
-
+                            ListTile(
+                              onTap: () {
+                                _launcherUrl(1);
+                              },
+                              leading: const Icon(
+                                IconlyBroken.chat,
+                              ),
+                              title: Text(
+                                AppCubit.get(context).isArabic
+                                      ? '   الواتس اب'
+                                    : 'wha,s up',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
                             ListTile(
                               onTap: () {
                                 _launcherUrl(4);

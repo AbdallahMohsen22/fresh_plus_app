@@ -73,12 +73,6 @@ class DialogUtils{
     showDialog(context: context,
         builder: (buildContext){
           return CupertinoAlertDialog(
-            /*
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(25.0),
-            ),
-
-             */
             content: Text(message,
               style: const TextStyle(
                 fontSize: 15.0,

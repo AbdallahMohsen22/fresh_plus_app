@@ -176,7 +176,7 @@ class _NewHomeState extends State<NewHome> {
 
                         ),
                       ),
-                       SizedBox(
+                       const SizedBox(
                          width: 3.0,
                        ),
                        Icon(IconlyBroken.arrow_down_2,

@@ -42,9 +42,9 @@ class _MainHomeScreenState extends State<MainHomeScreen> with TickerProviderStat
     myLocationProvider.requestService();
     myLocationProvider.requestPermission();
     _tabcontroller = TabController(
-      vsync: this,
-      length: 5,
-      initialIndex: 2, // This sets the Home tab as default
+        vsync: this,
+        length: 5,
+      initialIndex: 0, // This sets the Home tab as default
     );
     _tabcontroller.addListener(_handletabselection);
   }
@@ -63,88 +63,36 @@ class _MainHomeScreenState extends State<MainHomeScreen> with TickerProviderStat
   Widget build(BuildContext context) {
     return SharedData.user?.longitude != null
         ? BlocConsumer<AppCubit, AppStates>(
-        listener: (context, states) {},
-        builder: (context, states) {
-          // AppCubit cubit = AppCubit.get(context);
+            listener: (context, states) {},
+            builder: (context, states) {
+              // AppCubit cubit = AppCubit.get(context);
 
-          return DefaultTabController(
-            length: 5,
-            child: Scaffold(
-              appBar: AppBar(
-                centerTitle: false,
-                title: Row(
-                  children: [
-                    SizedBox(
-                      width: 50,
-                      height: 50,
-                      child: Center(
-                        child: Image.asset(
-                          'assets/images/orange_logo.png',
-                          fit: BoxFit.contain,
+              return DefaultTabController(
+                length: 4,
+                child: Scaffold(
+                  appBar: AppBar(
+                    centerTitle: false,
+                    title: Row(
+                      children: [
+                        SizedBox(
+                          width: 55,
+                          height: 55,
+                          child: Center(
+                            child: Image.asset(
+                              'assets/images/orange_logo.png',
+                              fit: BoxFit.contain,
+                            ),
+                          ),
                         ),
-                      ),
+                        Text(
+                          AppCubit.get(context).isArabic ? "فريش +" : 'Fresh +',
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 25.0),
+                        ),
+                      ],
                     ),
-                    Text(
-                      AppCubit.get(context).isArabic ? "فريش +" : 'Fresh +',
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 25.0),
-                    ),
-                  ],
-                ),
-                bottom: TabBar(
-                  controller: _tabcontroller,
-                  labelStyle: const TextStyle(
-                      fontSize: 14.0, fontWeight: FontWeight.bold),
-                  labelColor: Colors.black,
-                  isScrollable: false,
-                  indicatorSize: TabBarIndicatorSize.label,
-                  indicatorColor: Colors.green,
-                  unselectedLabelColor: Colors.white,
-                  tabs: [
-                    Tab(
-                        text: AppCubit.get(context).isArabic
-                            ? 'المفضلة'
-                            : 'WishList',
-                        icon: const Icon(
-                          IconlyBold.heart,
-                        )),
-                    Tab(
-                        text: AppCubit.get(context).isArabic
-                            ? 'السلة'
-                            : 'Cart',
-                        icon: const Icon(
-                          Icons.shopping_cart_rounded,
-                        )),
-                    Tab(
-                        text: AppCubit.get(context).isArabic
-                            ? 'الرئيسية'
-                            : 'Home',
-                        icon: const Icon(
-                          IconlyBold.home,
-                        )),
-                    Tab(
-                        text: AppCubit.get(context).isArabic
-                            ? 'فواتير'
-                            : 'Bills',
-                        icon: const Icon(
-                          IconlyBold.paper,
-                        )),
-                    Tab(
-                        text: AppCubit.get(context).isArabic
-                            ? 'الاعدادات'
-                            : 'Setting',
-                        icon: const Icon(
-                          IconlyBold.setting,
-                        )),
-                  ],
-                ),
-
-
-
-                /*
-                    TabBar(
+                    bottom: TabBar(
                       controller: _tabcontroller,
-
                       labelStyle: const TextStyle(
                           fontSize: 14.0, fontWeight: FontWeight.bold),
                       labelColor: Colors.black,
@@ -155,105 +103,99 @@ class _MainHomeScreenState extends State<MainHomeScreen> with TickerProviderStat
                       tabs: [
                         Tab(
                             text: AppCubit.get(context).isArabic
-                                ? 'الرئيسيه'
+                                ? 'الرئيسية'
                                 : 'Home',
-
-                            icon:  Icon(
-                              _tabcontroller.index == 0?
-                              IconlyBold.home:IconlyBroken.home,
+                            icon: const Icon(
+                              IconlyBold.home,
                             )),
                         Tab(
                             text: AppCubit.get(context).isArabic
-                                ? 'المفضله'
+                                ? 'المفضلة'
                                 : 'WishList',
-                            icon: Icon(
-                              _tabcontroller.index == 1?
-                              IconlyBold.heart:IconlyBroken.heart,
+                            icon: const Icon(
+                              IconlyBold.heart,
                             )),
                         Tab(
                             text: AppCubit.get(context).isArabic
-                                ? 'طلباتي'
-                                : 'MyOrders',
-                            icon: Icon(
-                              _tabcontroller.index == 2?
-                              IconlyBold.paper:IconlyBroken.paper
+                                ? 'السلة'
+                                : 'Cart',
+                            icon: const Icon(
+                              Icons.shopping_cart_rounded,
+                            )),
+
+                        Tab(
+                            text: AppCubit.get(context).isArabic
+                                ? 'فواتير'
+                                : 'Bills',
+                            icon: const Icon(
+                              IconlyBold.paper,
                             )),
                         Tab(
                             text: AppCubit.get(context).isArabic
                                 ? 'الاعدادات'
                                 : 'Setting',
-                            icon: Icon(
-                              _tabcontroller.index == 3?
-                              IconlyBold.setting:IconlyBroken.setting,
+                            icon: const Icon(
+                              IconlyBold.setting,
                             )),
                       ],
                     ),
 
-                     */
 
-
-              ),
-
-              ///floating action
-              floatingActionButton: FloatingActionButton.extended(
-                heroTag: "btn1",
-                backgroundColor: Colors.white,
-                shape:  const StadiumBorder(
-                  side: BorderSide(color: Colors.white, width: 4),
-                ),
-                onPressed: () {
-                  /// action in floating
-                  navigateTo(context, const CartScreen()
-                    //ShowBagScreen()
-                  );
-                },
-                label: Text(
-                  AppCubit.get(context).isArabic
-                      ? "انهاء الطلب"
-                      : 'Finish Order',
-                  style:  TextStyle(
-                      color:  AppColors.primary,
-                      fontSize: 15.0,
-                      fontWeight: FontWeight.bold),
-                ),
-                icon:  Icon(
-                  Icons.shopping_cart_rounded,
-                  color: AppColors.primary,
-                  size: 30,
-                ),
-              ),
-              //floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,  //ali
-
-              body: TabBarView(
-                controller: _tabcontroller,
-                children: [
-                  ///first tab >>> WishList Screen
-                  const WishListScreen(),
-
-                  ///second tab >>> CartScreen Screen
-                  const CartScreen(),
-
-                  ///third Tab >>> home screen
-                  //firstTabHomeScreen(),
-                  const NewHome(),
-
-
-
-                  /// forth tab >>> my orders
-                  MyBills(
-                    countryId: SharedData.user!.countryId!,
-                    cityId: SharedData.user!.cityID!,
                   ),
 
-                  /// Fourth tab >>> settings
-                  const SettingScreen()
-                ],
-              ),
-            ),
-          );
+                  ///floating action
+                  floatingActionButton: FloatingActionButton.extended(
+                    heroTag: "btn1",
+                    backgroundColor: Colors.white,
+                    shape:  const StadiumBorder(
+                      side: BorderSide(color: Colors.green, width: 1),
+                    ),
+                    onPressed: () {
+                      /// action in floating
+                      navigateTo(context, const CartScreen()
+                          //ShowBagScreen()
+                          );
+                    },
+                    label: Text(
+                      AppCubit.get(context).isArabic
+                          ? "انهاء الطلب"
+                          : 'Finish Order',
+                      style:  TextStyle(
+                          color:  AppColors.primary,
+                          fontSize: 15.0,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    icon:  Icon(
+                      Icons.shopping_cart_rounded,
+                      color: AppColors.primary,
+                      size: 30,
+                    ),
+                  ),
+                  //floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,  //ali
 
-          ///the old design
-          /*
+                  body: TabBarView(
+                    controller: _tabcontroller,
+                    children: [
+                      ///first Tab >>> home screen
+                      const NewHome(),
+                      ///second >>> WishList Screen
+                      const WishListScreen(),
+                      ///third tab >>> CartScreen Screen
+                      const CartScreen(),
+                      /// forth tab >>> my orders
+                      MyBills(
+                        countryId: SharedData.user!.countryId!,
+                        cityId: SharedData.user!.cityID!,
+                      ),
+                      /// Fourth tab >>> settings
+                      const SettingScreen()
+                    ],
+                  ),
+                ),
+              );
+
+              ///the old design
+              /*
             Scaffold(
 
             appBar: AppBar(
@@ -383,87 +325,87 @@ class _MainHomeScreenState extends State<MainHomeScreen> with TickerProviderStat
           );
 
              */
-        })
+            })
         : Scaffold(
-      // floatingActionButton: ElevatedButton(
-      //   onPressed: () async {
-      //     getUserLocation();
+            // floatingActionButton: ElevatedButton(
+            //   onPressed: () async {
+            //     getUserLocation();
 
-      //     Constants.showToast(msg: 'تم الحصول على الموقع بنجاح');
-      //   },
-      //   child: const Text('Get My Location'),
-      // ),
-      // floatingActionButtonLocation:
-      //     FloatingActionButtonLocation.centerDocked,
-      body:
-      Center(
+            //     Constants.showToast(msg: 'تم الحصول على الموقع بنجاح');
+            //   },
+            //   child: const Text('Get My Location'),
+            // ),
+            // floatingActionButtonLocation:
+            //     FloatingActionButtonLocation.centerDocked,
+            body: 
+            Center(
         child: SingleChildScrollView(
           child: Column(
             children: [
               Icon(
                 IconlyBroken.location,
                 size: 250.w,
-                color: AppColors.primary,
-              ),
-              verticalSpace(10),
-              GestureDetector(
+                color: AppColors.primary, 
+               ),
+               verticalSpace(10),
+               GestureDetector(
                 onTap: (){
-                  getUserLocation();
-                  Constants.showToast(msg: 'تم الحصول على الموقع بنجاح');
+                   getUserLocation();
+                   Constants.showToast(msg: 'تم الحصول على الموقع بنجاح');
                 },
-                child: Container(
+                 child: Container(
                   padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w),
                   decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(10.r),
-
+                 
                   ),
-                  child: Text(
+                   child: Text(
                     AppCubit.get(context).isArabic?"احصل علي موقعي ":"Get My Location",
                     style: TextStyle(
-                        fontSize: 15.sp,
-                        color: Colors.white
+                      fontSize: 15.sp,
+                      color: Colors.white
                     ),
-
-                  ),
-                ),
-              )
+                   
+                   ),
+                 ),
+               )
             ],
           ),
         ),
       ),
+      
+          //   Column(
+          //     mainAxisAlignment: MainAxisAlignment.center,
+          //     children: [
+          //       // Expanded(
+          //       //   child: GoogleMap(
+          //       //     mapType: MapType.satellite,
+          //       //     initialCameraPosition: routePosition,
+          //       //     onMapCreated: (GoogleMapController controller) {
+          //       //       //_controller.complete(controller);
+          //       //     },
+          //       //     myLocationEnabled: true,
+          //       //     myLocationButtonEnabled: true,
+          //       //     compassEnabled: true,
+          //       //     onTap: (latlng) {
+          //       //       print(latlng);
+          //       //     },
+          //       //   ),
+          //       // ),
+              
+          //       Expanded(
+          //   child : Icon(
+          //    IconlyBroken.location,
+          //    size: 250,
+          //    color: Colors.black,
+          //   )
+          // )
 
-      //   Column(
-      //     mainAxisAlignment: MainAxisAlignment.center,
-      //     children: [
-      //       // Expanded(
-      //       //   child: GoogleMap(
-      //       //     mapType: MapType.satellite,
-      //       //     initialCameraPosition: routePosition,
-      //       //     onMapCreated: (GoogleMapController controller) {
-      //       //       //_controller.complete(controller);
-      //       //     },
-      //       //     myLocationEnabled: true,
-      //       //     myLocationButtonEnabled: true,
-      //       //     compassEnabled: true,
-      //       //     onTap: (latlng) {
-      //       //       print(latlng);
-      //       //     },
-      //       //   ),
-      //       // ),
 
-      //       Expanded(
-      //   child : Icon(
-      //    IconlyBroken.location,
-      //    size: 250,
-      //    color: Colors.black,
-      //   )
-      // )
-
-
-      //     ],
-      //   ),
-    );
+          //     ],
+          //   ),
+          );
   }
 
   void getUserLocation() async {

@@ -25,12 +25,34 @@ class MyBills extends StatefulWidget {
   State<MyBills> createState() => _MyBillsState();
 }
 
+void _launcherUrl(int value) async {
+  String url = "";
+  if (value == 1) {
+    //url = "https://wa.me/+966590300672";
+    url = "tel://+966590300672";
+  }
+  else if (value == 2) {
+    url = "https://freshplus-sa.com/";
+  } else if (value == 3) {
+    url = "https://freshplus-sa.com/";
+  } else if (value == 4) {
+    url = "mailto:info@FreshPlus-sa.com";
+  }else if (value == 5) {
+    url = "https://eauthenticate.saudibusiness.gov.sa/certificate-details";
+  }
+
+  final Uri uri = Uri.parse(url);
+  if (await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    throw "can\,t launch url";
+  }
+}
+
 class _MyBillsState extends State<MyBills> {
 
   final List<Map<String, String>> contactNumbers = [
     {'number': '0123456789', 'label': 'Customer Service 1'},
-    {'number': '0987654321', 'label': 'Customer Service 2'},
-    {'number': '0555555555', 'label': 'Customer Service 3'}, //ali
+    // {'number': '0987654321', 'label': 'Customer Service 2'},
+    // {'number': '0555555555', 'label': 'Customer Service 3'}, //ali
   ];
 
   @override
@@ -115,7 +137,10 @@ class _MyBillsState extends State<MyBills> {
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               child: ElevatedButton(
-                                onPressed: _showContactDialog,
+                                //onPressed: _showContactDialog,
+                                onPressed: (){
+                                  _launcherUrl(1);
+                                },
                                 style: ButtonStyle(
                                   backgroundColor: WidgetStateProperty.all<Color>(AppColors.primary),
                                   padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
@@ -389,10 +414,6 @@ class _MyBillsState extends State<MyBills> {
             leading: const Icon(Icons.phone, color: Colors.green),
             title: Text(contact['label']!),
             subtitle: Text(contact['number']!),
-            // trailing: IconButton(
-            //   icon: const Icon(Icons.call, color: Colors.green),
-            //   onPressed: () => _makePhoneCall(contact['number']!),
-            // ),
           )).toList(),
         ),
         actions: [
