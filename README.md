@@ -1,16 +1,15 @@
-# new_fresh_plus
+# Fresh plus app
 
-A new Flutter project.
 
-## Getting Started
+## :accessibility: Login screen
 
-This project is a starting point for a Flutter application.
+![Screenshot_20250407_162625](https://github.com/user-attachments/assets/212ae19b-e661-434e-ad5c-71727915eeca)
 
-A few resources to get you started if this is your first Flutter project:
+## :accessibility: Register screen
+![Screenshot_20250407_162956](https://github.com/user-attachments/assets/a61864ae-656c-4613-a729-ec14daad8d5f)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🏠 Home screen
+![home](https://github.com/user-attachments/assets/673056b6-129b-4593-b39a-bf185039171c)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## ⚖️ Setting screen
+![setting](https://github.com/user-attachments/assets/68d8c913-a2e9-4132-8a43-fa8176c760ed)
